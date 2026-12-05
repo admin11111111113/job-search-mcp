@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "job-search-mcp"
+version = "0.1.0"
+description = "MCP server that searches remote jobs across 4 public job boards, scores fit offline and tracks applications in SQLite."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Deidei Corp" }]
+keywords = ["mcp", "model-context-protocol", "claude", "jobs", "remote-work", "llm-tools"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Topic :: Office/Business",
+]
+dependencies = [
+    "mcp>=1.10",
+    "httpx>=0.27",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pytest-asyncio>=0.23"]
+
+[project.scripts]
+job-search-mcp = "job_search_mcp.__main__:main"
+
+[project.urls]
+Homepage = "https://github.com/admin11111111113/job-search-mcp"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+markers = [
+    "live: hits the real job-board APIs over the network (deselect with -m 'not live' or JOB_SEARCH_OFFLINE=1)",
+]
